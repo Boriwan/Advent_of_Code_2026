@@ -1,0 +1,308 @@
+"""Minimal Advent of Code 2026 template.
+
+Run a day with:
+    python code.py 1
+
+Paste that day's puzzle input into:
+    inputs/day01.txt
+
+Fill in the matching day function below.
+"""
+
+import sys
+from pathlib import Path
+
+
+# ---------------------------------------------------------------- Day 01
+def day01(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 02
+def day02(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 03
+def day03(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 04
+def day04(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 05
+def day05(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 06
+def day06(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 07
+def day07(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 08
+def day08(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 09
+def day09(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 10
+def day10(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 11
+def day11(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 12
+def day12(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 13
+def day13(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 14
+def day14(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 15
+def day15(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 16
+def day16(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 17
+def day17(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 18
+def day18(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 19
+def day19(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 20
+def day20(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 21
+def day21(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 22
+def day22(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 23
+def day23(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 24
+def day24(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+# ---------------------------------------------------------------- Day 25
+def day25(lines):
+    # Part 1
+    part1 = None
+
+    # Part 2
+    part2 = None
+
+    return part1, part2
+
+
+def main():
+    day = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+    path = Path("inputs") / f"day{day:02d}.txt"
+
+    if not path.is_file():
+        print(f"Missing input: {path}")
+        return
+
+    lines = path.read_text().splitlines()
+    solve = globals()[f"day{day:02d}"]
+    part1, part2 = solve(lines)
+
+    print(f"Part 1: {part1}")
+    print(f"Part 2: {part2}")
+
+
+if __name__ == "__main__":
+    main()
