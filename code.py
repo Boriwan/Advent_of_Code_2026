@@ -11,15 +11,27 @@ Fill in the matching day function below.
 
 import sys
 from pathlib import Path
+from collections import Counter
+
 
 
 # ---------------------------------------------------------------- Day 01
 def day01(lines):
     # Part 1
-    part1 = None
+
+    values = [int(line) for line in lines if line.strip()]
+    counts = Counter(values)
+
+    top3 = counts.most_common(3)
+
+    answer1 = top3[0][0] * top3[1][0] * top3[2][0]
+
+    part1 = answer1
 
     # Part 2
-    part2 = None
+    least3 = counts.most_common()[:-4:-1]
+
+    part2 = least3[0][0] * least3[1][0] * least3[2][0]
 
     return part1, part2
 
@@ -280,6 +292,7 @@ def day24(lines):
 # ---------------------------------------------------------------- Day 25
 def day25(lines):
     # Part 1
+
     part1 = None
 
     # Part 2
