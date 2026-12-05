@@ -9,6 +9,8 @@ Paste that day's puzzle input into:
 Fill in the matching day function below.
 """
 
+from dataclasses import field
+from itertools import cycle
 import sys
 from pathlib import Path
 from collections import Counter
@@ -39,10 +41,62 @@ def day01(lines):
 # ---------------------------------------------------------------- Day 02
 def day02(lines):
     # Part 1
-    part1 = None
+
+    # red (r), orange (o), yellow (y), green (g), blue (b), and violet (v)
+    field = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
+
+    fieldArr = list(field)
+    instructions = []
+
+    for char in lines[0]:
+        if char in fieldArr:
+            instructions.append(char)
+
+    maxLen = len(instructions)
+    position = 0
+    steps = 0
+
+
+    for instruction in range(maxLen):
+        for distance in range(1, len(fieldArr) + 1):
+            j = (position + distance) % len(fieldArr)
+            steps += 1
+            if fieldArr[j] == instructions[instruction]:
+                position = j
+                break
+
+    part1 = steps
 
     # Part 2
-    part2 = None
+
+    rearrangedInstructions = []
+    steps = 0
+    position = 0
+
+    cycle = field[:6]
+    colorOrder = cycle[0] + cycle[1:][::-1]
+
+    for char in colorOrder:
+        for instruction in instructions:
+            if instruction == char:
+                rearrangedInstructions.append(instruction)
+
+    maxLen = len(rearrangedInstructions)
+
+    for rearrangedInstruction in range(maxLen):
+        for distance in range(1, len(fieldArr) + 1):
+            j = (position + distance) % len(fieldArr)
+            steps += 1
+            if fieldArr[j] == rearrangedInstructions[rearrangedInstruction]:
+                position = j
+                break
+
+
+
+    print(len(instructions), len(rearrangedInstructions))
+    print(sorted(instructions) == sorted(rearrangedInstructions))
+
+    part2 = steps
 
     return part1, part2
 
