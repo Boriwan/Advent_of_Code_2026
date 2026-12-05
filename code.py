@@ -91,11 +91,6 @@ def day02(lines):
                 position = j
                 break
 
-
-
-    print(len(instructions), len(rearrangedInstructions))
-    print(sorted(instructions) == sorted(rearrangedInstructions))
-
     part2 = steps
 
     return part1, part2
