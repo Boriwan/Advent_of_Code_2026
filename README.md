@@ -48,7 +48,7 @@ The number is the day you want to solve. Each `dayNN()` function returns
 |:---:|:------:|:-----:|:---:|:------:|:-----:|
 | 01 | [Day 1](https://adventofcode.com/2026/day/1) | ⭐⭐ | 14 | [Day 14](https://adventofcode.com/2026/day/14) | ⬜⬜ |
 | 02 | [Day 2](https://adventofcode.com/2026/day/2) | ⭐⭐ | 15 | [Day 15](https://adventofcode.com/2026/day/15) | ⬜⬜ |
-| 03 | [Day 3](https://adventofcode.com/2026/day/3) | ⬜⬜ | 16 | [Day 16](https://adventofcode.com/2026/day/16) | ⬜⬜ |
+| 03 | [Day 3](https://adventofcode.com/2026/day/3) | ⭐⭐ | 16 | [Day 16](https://adventofcode.com/2026/day/16) | ⬜⬜ |
 | 04 | [Day 4](https://adventofcode.com/2026/day/4) | ⬜⬜ | 17 | [Day 17](https://adventofcode.com/2026/day/17) | ⬜⬜ |
 | 05 | [Day 5](https://adventofcode.com/2026/day/5) | ⬜⬜ | 18 | [Day 18](https://adventofcode.com/2026/day/18) | ⬜⬜ |
 | 06 | [Day 6](https://adventofcode.com/2026/day/6) | ⬜⬜ | 19 | [Day 19](https://adventofcode.com/2026/day/19) | ⬜⬜ |

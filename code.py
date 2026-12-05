@@ -99,10 +99,46 @@ def day02(lines):
 # ---------------------------------------------------------------- Day 03
 def day03(lines):
     # Part 1
-    part1 = None
+
+    forest = [list(line.strip()) for line in lines if line.strip()]
+
+    squareCount = 0
+
+    for size in range(1, min(len(forest), len(forest[0]))):
+        for row in range(len(forest)):
+            for col in range(len(forest[row])):
+                if col + size < len(forest[row]):
+                    if forest[row][col] == "#" and forest[row][col + size] == "#":
+                        if row + size < len(forest):
+                            if forest[row + size][col] == "#" and forest[row + size][col + size] == "#":
+                                squareCount += 1
+
+    part1 = squareCount
 
     # Part 2
-    part2 = None
+
+    forest = [list(line.strip()) for line in lines if line.strip()]
+
+    trees = set()
+    squareCount = 0
+
+    for row in range(len(forest)):
+        for col in range(len(forest[row])):
+            if forest[row][col] == "#":
+                trees.add((row, col))
+
+    for r1, c1 in trees:
+        for r2, c2 in trees:
+            if (r1, c1) == (r2, c2):
+                continue
+            dr = r2 - r1
+            dc = c2 - c1
+            corner1 = (r1 + dc, c1 - dr)
+            corner2 = (r2 + dc, c2 - dr)
+            if corner1 in trees and corner2 in trees:
+                squareCount += 1
+
+    part2 = squareCount // 4  # Each square is counted 4 times
 
     return part1, part2
 
