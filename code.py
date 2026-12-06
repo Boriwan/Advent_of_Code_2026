@@ -196,10 +196,68 @@ def day04(lines):
 # ---------------------------------------------------------------- Day 05
 def day05(lines):
     # Part 1
-    part1 = None
+    buttons = "".join(line.strip() for line in lines if line.strip())
+
+    parts = buttons.split("[")
+
+    buttonData = [p.split("]")[0] for p in parts if "]" in p]
+
+    input = 0
+
+    def press(input, button):
+        if button.startswith("*"):
+            strippedButton = button.replace("*","")
+            num = int(strippedButton)
+            input*= num
+
+        elif button.startswith("/"):
+            strippedButton = button.replace("/","")
+            num = int(strippedButton)
+            input//= num
+
+        elif button == "oct":
+            input = int(format(input, "o"))
+
+        elif button == "bksp":
+            input //= 10
+
+        elif "->" in button:
+            old, new = button.split("->")
+            input = int(str(input).replace(old, new))
+
+        elif button.isdigit():
+            num = int(button)
+            input = int(str(input) + button)
+
+        return input
+
+    reachable = {0}
+
+    for i in buttonData:
+        first = press(0, i)
+        reachable.add(first)
+        for j in buttonData:
+            second = press(first, j)
+            reachable.add(second)
+            for k in buttonData:
+                third = press(second, k)
+                reachable.add(third)
+
+    part1 = sum(reachable)
 
     # Part 2
-    part2 = None
+    reachable = {0}
+    pending = [0]
+
+    while pending:
+        display = pending.pop()
+        for button in buttonData:
+            input = press(display, button)
+            if input <= 9999 and input not in reachable:
+                reachable.add(input)
+                pending.append(input)
+
+    part2 = sum(reachable)
 
     return part1, part2
 
