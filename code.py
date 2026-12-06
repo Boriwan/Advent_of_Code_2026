@@ -9,11 +9,9 @@ Paste that day's puzzle input into:
 Fill in the matching day function below.
 """
 
-from dataclasses import field
-from itertools import cycle
 import sys
 from pathlib import Path
-from collections import Counter
+from collections import Counter, deque
 
 
 
@@ -265,10 +263,81 @@ def day05(lines):
 # ---------------------------------------------------------------- Day 06
 def day06(lines):
     # Part 1
-    part1 = None
+
+    light_ids = set()
+
+    neighbors = {}
+
+    for line in lines:
+        if not line.strip():
+            continue
+
+        left, right = line.split("-")
+        light_ids.add(int(left))
+
+        source = int(left)
+
+        for light in right.split(","):
+            target = int(light)
+            neighbors.setdefault(source, set()).add(target)
+            neighbors.setdefault(target, set()).add(source)
+
+    corners = []
+    for light_id, connected in neighbors.items():
+        if len(connected) == 2:
+            corners.append(light_id)
+
+    distances = {}
+    for corner in corners:
+        distances[corner] = 0
+
+    pending = deque(corners)
+
+    while pending:
+        light = pending.popleft()
+
+        for other in neighbors[light]:
+            if other not in distances:
+                distances[other] = distances[light] + 1
+                pending.append(other)
+
+    part1 = max(distances, key=distances.get)
 
     # Part 2
-    part2 = None
+    def distances_from(start):
+        steps = {start: 0}
+        pending = deque([start])
+
+        while pending:
+            light = pending.popleft()
+            for other in neighbors[light]:
+                if other not in steps:
+                    steps[other] = steps[light] + 1
+                    pending.append(other)
+
+        return steps
+
+    left_distances = distances_from(corners[0])
+    right_corner = 1189
+    right_distances = distances_from(right_corner)
+    width = left_distances[right_corner]
+    positions = {}
+
+    for light in (1, 2026):
+        from_left = left_distances[light]
+        from_right = right_distances[light]
+
+        col = (from_left - from_right + width) // 2
+        row = from_left - col
+        positions[light] = (row, col)
+
+    start_row, start_col = positions[1]
+    target_row, target_col = positions[2026]
+
+    row_change = target_row - start_row
+    col_change = target_col - start_col
+
+    part2 = (47 - col_change, 30 - row_change)
 
     return part1, part2
 

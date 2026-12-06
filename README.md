@@ -6,7 +6,6 @@
 [![Language](https://img.shields.io/badge/Language-Python-3776ab?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Status](https://img.shields.io/badge/Status-In%20Progress-4caf50?style=for-the-badge)](https://github.com/boriwan/Advent_of_Code_2026)
 
-*25 days of puzzles, one solution at a time.*
 
 [Event website](https://adventofcode.com/2026) · [My progress](#progress) · [How to run](#how-to-run)
 
@@ -51,7 +50,7 @@ The number is the day you want to solve. Each `dayNN()` function returns
 | 03 | [Day 3](https://adventofcode.com/2026/day/3) | ⭐⭐ | 16 | [Day 16](https://adventofcode.com/2026/day/16) | ⬜⬜ |
 | 04 | [Day 4](https://adventofcode.com/2026/day/4) | ⭐⭐ | 17 | [Day 17](https://adventofcode.com/2026/day/17) | ⬜⬜ |
 | 05 | [Day 5](https://adventofcode.com/2026/day/5) | ⭐⭐ | 18 | [Day 18](https://adventofcode.com/2026/day/18) | ⬜⬜ |
-| 06 | [Day 6](https://adventofcode.com/2026/day/6) | ⬜⬜ | 19 | [Day 19](https://adventofcode.com/2026/day/19) | ⬜⬜ |
+| 06 | [Day 6](https://adventofcode.com/2026/day/6) | ⭐⭐ | 19 | [Day 19](https://adventofcode.com/2026/day/19) | ⬜⬜ |
 | 07 | [Day 7](https://adventofcode.com/2026/day/7) | ⬜⬜ | 20 | [Day 20](https://adventofcode.com/2026/day/20) | ⬜⬜ |
 | 08 | [Day 8](https://adventofcode.com/2026/day/8) | ⬜⬜ | 21 | [Day 21](https://adventofcode.com/2026/day/21) | ⬜⬜ |
 | 09 | [Day 9](https://adventofcode.com/2026/day/9) | ⬜⬜ | 22 | [Day 22](https://adventofcode.com/2026/day/22) | ⬜⬜ |
@@ -68,6 +67,6 @@ The number is the day you want to solve. Each `dayNN()` function returns
 
 <div align="center">
 
-Made with 🎄 and Python, README.structure made by OpenCode
+Made with 🎄 and Python, README.md structure made by OpenCode
 
 </div>
