@@ -146,10 +146,49 @@ def day03(lines):
 # ---------------------------------------------------------------- Day 04
 def day04(lines):
     # Part 1
-    part1 = None
+    barcodes = [list(line.strip()) for line in lines if line.strip()]
+    cost = 0
 
+    for barcode in barcodes:
+        for size in range(1, len(barcode) + 1):
+            slotColors = {}
+            valid = True
+            for i, char in enumerate(barcode):
+                if char == "?":
+                    continue
+
+                slot = i % size
+                if slot in slotColors and slotColors[slot] != char:
+                    valid = False
+                    break
+
+                slotColors[slot] = char
+            if valid:
+                cost += size
+                break
+
+    part1 = cost
     # Part 2
-    part2 = None
+    barcode = "".join(line.strip() for line in lines if line.strip())
+    cost = 0
+
+    for size in range(1, len(barcode) + 1):
+        slotColors = {}
+        valid = True
+        for i, char in enumerate(barcode):
+            if char == "?":
+                continue
+
+            slot = i % size
+            if slot in slotColors and slotColors[slot] != char:
+                valid = False
+                break
+
+            slotColors[slot] = char
+        if valid:
+            cost += size
+            break
+    part2 = cost
 
     return part1, part2
 
